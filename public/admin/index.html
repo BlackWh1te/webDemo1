@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Manage Offers</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <div class="container">
+      <h1>Admin Panel</h1>
+      <nav>
+        <a href="/">View Site</a>
+        <button id="logoutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="admin-toolbar">
+      <h2>Manage Offers</h2>
+      <button id="addOfferBtn" class="btn-primary">+ Add New Offer</button>
+    </div>
+
+    <div id="adminTable">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Original</th>
+            <th>Discounted</th>
+            <th>Code</th>
+            <th>Category</th>
+            <th>Expires</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="offersTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="offerModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add New Offer</h3>
+        <button class="close-modal" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="offerForm">
+        <input type="hidden" id="offerId">
+        <div class="form-group">
+          <label for="title">Title *</label>
+          <input type="text" id="title" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="original_price">Original Price *</label>
+            <input type="number" id="original_price" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="discounted_price">Discounted Price *</label>
+            <input type="number" id="discounted_price" step="0.01" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="discount_code">Discount Code</label>
+            <input type="text" id="discount_code">
+          </div>
+          <div class="form-group">
+            <label for="category_id">Category</label>
+            <select id="category_id"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="expiry_date">Expiry Date</label>
+          <input type="date" id="expiry_date">
+        </div>
+        <div class="form-group">
+          <label for="is_active">Status</label>
+          <select id="is_active">
+            <option value="1">Active</option>
+            <option value="0">Inactive</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Save Offer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "offer-promotion-platform",
+  "version": "1.0.0",
+  "description": "Full stack offer promotion system",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5"
+  }
+}
